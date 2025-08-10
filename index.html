@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Beautician Diploma - Interactive Learning Platform</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .header h1 {
+            color: #4a5568;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .progress-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .progress-month {
+            background: #e2e8f0;
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .progress-month.active {
+            background: #48bb78;
+            color: white;
+            border-color: #38a169;
+        }
+
+        .progress-month.completed {
+            background: #4299e1;
+            color: white;
+        }
+
+        .month-section {
+            background: rgba(255, 255, 255, 0.95);
+            margin: 20px 0;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        .month-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .month-header {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .month-header h2 {
+            font-size: 1.8em;
+            margin-bottom: 5px;
+        }
+
+        .objectives {
+            background: #f7fafc;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #4299e1;
+        }
+
+        .resources-section, .tools-section, .practice-section {
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #48bb78;
+            background: #f0fff4;
+        }
+
+        .resource-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .resource-card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .resource-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .resource-card h4 {
+            color: #4a5568;
+            margin-bottom: 10px;
+        }
+
+        .resource-link {
+            display: inline-block;
+            background: #4299e1;
+            color: white;
+            padding: 8px 15px;
+            text-decoration: none;
+            border-radius: 20px;
+            margin: 5px 5px 5px 0;
+            font-size: 0.9em;
+            transition: background 0.3s ease;
+        }
+
+        .resource-link:hover {
+            background: #3182ce;
+        }
+
+        .checklist {
+            margin-top: 15px;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            transition: background 0.3s ease;
+        }
+
+        .checklist-item.completed {
+            background: #c6f6d5;
+        }
+
+        .checklist-item input[type="checkbox"] {
+            margin-right: 15px;
+            transform: scale(1.2);
+        }
+
+        .tools-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .tool-item {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .tool-price {
+            color: #e53e3e;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .nav-btn {
+            background: #4299e1;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: #3182ce;
+            transform: translateY(-2px);
+        }
+
+        .nav-btn:disabled {
+            background: #a0aec0;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(45deg, #48bb78, #38a169);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #4299e1;
+        }
+
+        .budget-tracker {
+            background: #fef5e7;
+            border: 2px solid #f6ad55;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .weekly-schedule {
+            background: #edf2f7;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .week-item {
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #4299e1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌟 Advanced Beautician Diploma</h1>
+            <p>Interactive 12-Month Learning Journey</p>
+            
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="completedMonths">0</div>
+                    <div>Months Completed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalTasks">0</div>
+                    <div>Tasks Completed</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="budgetSpent">Rs. 0</div>
+                    <div>Budget Used</div>
+                </div>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="overallProgress"></div>
+            </div>
+            
+            <div class="progress-overview" id="monthsOverview"></div>
+        </div>
+
+        <div id="monthSections"></div>
+
+        <div class="navigation">
+            <button class="nav-btn" id="prevBtn" onclick="changeMonth(-1)" disabled>← Previous Month</button>
+            <button class="nav-btn" id="nextBtn" onclick="changeMonth(1)">Next Month →</button>
+        </div>
+    </div>
+
+    <script>
+        let currentMonth = 0;
+        let completedTasks = 0;
+        let totalBudget = 0;
+
+        const monthsData = [
+            {
+                title: "Foundation - Skin Science & Basic Facial Treatments",
+                subtitle: "Understanding skin anatomy and mastering basic treatments",
+                budget: 5000,
+                objectives: [
+                    "Understand skin anatomy, types, and conditions",
+                    "Master basic facial treatment protocols", 
+                    "Learn sanitation and safety standards",
+                    "Practice skin analysis techniques"
+                ],
+                resources: [
+                    {
+                        category: "YouTube Channels",
+                        links: [
+                            { name: "Gotham Skin", url: "https://www.youtube.com/@GothamSkincare" },
+                            { name: "Esthetician Theory", url: "https://www.youtube.com/c/EstheticianTheory" },
+                            { name: "Caroline Hirons", url: "https://www.youtube.com/@CarolineHirons" }
+                        ]
+                    },
+                    {
+                        category: "Online Courses",
+                        links: [
+                            { name: "Coursera Dermatology", url: "https://www.coursera.org/search?query=dermatology" },
+                            { name: "Khan Academy Biology", url: "https://www.khanacademy.org/science/biology" }
+                        ]
+                    },
+                    {
+                        category: "Reference Websites",
+                        links: [
+                            { name: "DermNet NZ", url: "https://dermnetnz.org/" },
+                            { name: "Paula's Choice Ingredients", url: "https://www.paulaschoice.com/ingredient-dictionary" }
+                        ]
+                    }
+                ],
+                tools: [
+                    { name: "Magnifying lamp with LED", price: "Rs. 1,500", source: "Daraz Nepal" },
+                    { name: "Facial tools set", price: "Rs. 800", source: "New Road beauty stores" },
+                    { name: "Disposable supplies", price: "Rs. 300", source: "Local pharmacies" },
+                    { name: "pH testing strips", price: "Rs. 200", source: "Medical stores" },
+                    { name: "Basic skincare products", price: "Rs. 1,000", source: "Beauty supply stores" }
+                ],
+                weeklyPlan: [
+                    { week: "Week 1-2", task: "Study skin anatomy and practice skin analysis on family/friends" },
+                    { week: "Week 3-4", task: "Master basic cleansing routine and steaming techniques" },
+                    { week: "Week 5-6", task: "Learn extraction techniques (practice on yourself first)" },
+                    { week: "Week 7-8", task: "Complete facial protocols, document before/after photos" }
+                ],
+                tasks: [
+                    "Complete skin anatomy study",
+                    "Practice skin type identification on 10 people",
+                    "Master basic facial cleansing routine",
+                    "Learn proper steaming technique",
+                    "Practice safe extraction methods",
+                    "Document 5 complete facial treatments",
+                    "Create before/after photo portfolio",
+                    "Study sanitation and safety protocols"
+                ]
+            },
+            {
+                title: "Advanced Makeup Artistry", 
+                subtitle: "Master color theory, contouring, and professional makeup techniques",
+                budget: 12000,
+                objectives: [
+                    "Master color theory and face mapping",
+                    "Learn advanced contouring and highlighting",
+                    "Understand makeup for different occasions",
+                    "Practice on various skin tones"
+                ],
+                resources: [
+                    {
+                        category: "YouTube Channels",
+                        links: [
+                            { name: "Lisa Eldridge", url: "https://www.youtube.com/@LisaEldridge" },
+                            { name: "Wayne Goss", url: "https://www.youtube.com/@WayneGoss" },
+                            { name: "Hindash", url: "https://www.youtube.com/@hindash" },
+                            { name: "Jackie Aina", url: "https://www.youtube.com/@jackieaina" }
+                        ]
+                    },
+                    {
+                        category: "Apps & Tools",
+                        links: [
+                            { name: "YouCam Makeup", url: "https://play.google.com/store/apps/details?id=com.cyberlink.youcammakeup" },
+                            { name: "Adobe Color", url: "https://color.adobe.com/" }
+                        ]
+                    }
+                ],
+                tools: [
+                    { name: "Professional makeup brushes", price: "Rs. 3,000", source: "Daraz/Beauty stores" },
+                    { name: "Color correcting palette", price: "Rs. 1,500", source: "Imported makeup stores" },
+                    { name: "Foundation samples (multiple shades)", price: "Rs. 2,000", source: "Brand counters" },
+                    { name: "Eyeshadow palette", price: "Rs. 2,500", source: "Online/Local stores" },
+                    { name: "Setting products", price: "Rs. 1,500", source: "Beauty supply stores" },
+                    { name: "False lashes & adhesive", price: "Rs. 500", source: "Cosmetic shops" }
+                ],
+                weeklyPlan: [
+                    { week: "Week 1", task: "Master face mapping and color theory fundamentals" },
+                    { week: "Week 2", task: "Practice contouring techniques on different face shapes" },
+                    { week: "Week 3", task: "Advanced eye makeup and color application" },
+                    { week: "Week 4", task: "Complete bridal and special occasion looks" }
+                ],
+                tasks: [
+                    "Study color theory principles",
+                    "Practice face mapping on 10 different faces",
+                    "Master contouring for 5 face shapes",
+                    "Create 5 different eye makeup looks",
+                    "Complete 3 bridal makeup looks",
+                    "Practice makeup for different skin tones",
+                    "Learn color correction techniques",
+                    "Document all makeup work with photos"
+                ]
+            },
+            {
+                title: "Hair Science & Cutting Techniques",
+                subtitle: "Understand hair structure and master precision cutting",
+                budget: 8000,
+                objectives: [
+                    "Understand hair structure and growth cycles",
+                    "Learn precision cutting techniques",
+                    "Master blow-drying and styling",
+                    "Practice on mannequin and live models"
+                ],
+                resources: [
+                    {
+                        category: "YouTube Channels",
+                        links: [
+                            { name: "Matt Beck", url: "https://www.youtube.com/@MattBeckHair" },
+                            { name: "Guy Tang", url: "https://www.youtube.com/@GuyTang" },
+                            { name: "Aveda Institute", url: "https://www.youtube.com/@AvedaInstitute" }
+                        ]
+                    },
+                    {
+                        category: "Online Courses",
+                        links: [
+                            { name: "Schwarzkopf Academy", url: "https://www.schwarzkopf-professional.com/en/sk/home" },
+                            { name: "L'Oreal Education", url: "https://www.loreal.com/" }
+                        ]
+                    }
+                ],
+                tools: [
+                    { name: "Professional hairdressing scissors", price: "Rs. 2,500", source: "Beauty supply stores" },
+                    { name: "Mannequin head with clamp", price: "Rs. 1,500", source: "Daraz/Beauty stores" },
+                    { name: "Sectioning clips", price: "Rs. 300", source: "Hair accessory shops" },
+                    { name: "Professional blow dryer", price: "Rs. 2,000", source: "Electronic stores" },
+                    { name: "Round brush set", price: "Rs. 800", source: "Beauty supply" },
+                    { name: "Cape and accessories", price: "Rs. 400", source: "Salon supply stores" }
+                ],
+                weeklyPlan: [
+                    { week: "Week 1", task: "Study hair anatomy and assess hair types" },
+                    { week: "Week 2", task: "Practice basic cutting techniques on mannequin" },
+                    { week: "Week 3", task: "Learn layering and texturizing methods" },
+                    { week: "Week 4", task: "Master blow-drying and styling techniques" }
+                ],
+                tasks: [
+                    "Study hair structure and growth phases",
+                    "Learn to assess hair porosity and damage",
+                    "Practice wet vs dry cutting techniques",
+                    "Complete 10 different cuts on mannequin",
+                    "Master basic layering techniques",
+                    "Learn texturizing methods",
+                    "Practice blow-drying techniques",
+                    "Create styled looks portfolio"
+                ]
+            },
+            {
+                title: "Hair Coloring & Chemical Treatments",
+                subtitle: "Master color theory and chemical processes for hair",
+                budget: 6000,
+                objectives: [
+                    "Understand hair color theory",
+                    "Learn mixing ratios and applications",
+                    "Study chemical processes safely",
+                    "Practice color correction techniques"
+                ],
+                resources: [
+                    {
+                        category: "YouTube Channels", 
+                        links: [
+                            { name: "Guy Tang Color", url: "https://www.youtube.com/@GuyTang" },
+                            { name: "Brad Mondo", url: "https://www.youtube.com/@BradMondoReacts" },
+                            { name: "Schwarzkopf Professional", url: "https://www.youtube.com/@schwarzkopfpro" }
+                        ]
+                    },
+                    {
+                        category: "Educational Resources",
+                        links: [
+                            { name: "Wella Education", url: "https://www.wella.com/" },
+                            { name: "Color Theory Charts", url: "https://www.google.com/search?q=hair+color+theory+chart+pdf" }
+                        ]
+                    }
+                ],
+                tools: [
+                    { name: "Color mixing bowls & brushes", price: "Rs. 800", source: "Beauty supply stores" },
+                    { name: "Semi-permanent colors", price: "Rs. 2,000", source: "Wholesale beauty market" },
+                    { name: "Foils and caps", price: "Rs. 500", source: "Salon supply" },
+                    { name: "Protective equipment", price: "Rs. 200", source: "Safety stores" },
+                    { name: "Color remover samples", price: "Rs. 1,000", source: "Professional suppliers" }
+                ],
+                weeklyPlan: [
+                    { week: "Week 1", task: "Study color theory and mixing principles" },
+                    { week: "Week 2", task: "Practice color applications on mannequin hair" },
+                    { week: "Week 3", task: "Learn highlighting and lowlighting techniques" },
+                    { week: "Week 4", task: "Study color correction and problem-solving" }
+                ],
+                tasks: [
+                    "Master color wheel theory",
+                    "Learn mixing ratios for different brands",
+                    "Practice patch testing procedures",
+                    "Study lightening and toning processes", 
+                    "Practice foil highlighting techniques",
+                    "Learn to assess color damage",
+                    "Study color correction methods",
+                    "Document color transformations"
+                ]
+            },
+            {
+                title: "Advanced Nail Technology",
+                subtitle: "Master nail health, extensions, and artistic techniques",
+                budget: 7000,
+                objectives: [
+                    "Master nail anatomy and health assessment",
+                    "Learn gel and nail art techniques", 
+                    "Understand sanitation for nail services",
+                    "Create professional nail portfolios"
+                ],
+                resources: [
+                    {
+                        category: "YouTube Channels",
+                        links: [
+                            { name: "Nail Career Education", url: "https://www.youtube.com/@NailCareerEducation" },
+                            { name: "Young Nails", url: "https://www.youtube.com/@youngnails" },
+                            { name: "The Nail Hub", url: "https://www.youtube.com/@TheNailHubTV" }
+                        ]
+                    },
+                    {
+                        category: "Design Apps",
+                        links: [
+                            { name: "Nail Art Designs", url: "https://play.google.com/store/search?q=nail+art+designs" }
+                        ]
+                    }
+                ],
+                tools: [
+                    { name: "UV/LED nail lamp", price: "Rs. 2,000", source: "Electronics/Beauty stores" },
+                    { name: "Complete manicure set", price: "Rs. 1,500", source: "Beauty supply" },
+                    { name: "Gel polish starter kit", price: "Rs. 2,000", source: "Imported cosmetics" },
+                    { name: "Nail art tools", price: "Rs. 800", source: "Craft/Beauty stores" },
+                    { name: "Nail forms and tips", price: "Rs. 500", source: "Nail supply stores" }
+                ],
+                weeklyPlan: [
+                    { week: "Week 1", task: "Study nail anatomy and common disorders" },
+                    { week: "Week 2", task: "Master basic manicure and pedicure techniques" },
+                    { week: "Week 3", task: "Learn gel application and nail art basics" },
+                    { week: "Week 4", task: "Practice advanced designs and nail extensions" }
+                ],
+                tasks: [
+                    "Study nail anatomy and growth",
+                    "Learn to identify nail disorders",
+                    "Master cuticle care techniques",
+                    "Practice gel polish application",
+                    "Create 20 different nail art designs",
+                    "Learn nail extension techniques",
+                    "Study nail health and treatments",
+                    "Build comprehensive nail portfolio"
+                ]
+            },
+            {
+                title: "Spa Treatments & Body Therapy", 
+                subtitle: "Learn massage, aromatherapy, and body treatments",
+                budget: 4000,
+                objectives: [
+                    "Learn massage techniques and pressure points",
+                    "Understand aromatherapy principles",
+                    "Master body treatment protocols",
+                    "Create relaxing spa environments"
+                ],
+                resources: [
+                    {
+                        category: "YouTube Channels",
+                        links: [
+                            { name: "Psychetruth Massage", url: "https://www.youtube.com/@psychetruth" },
+                            { name: "Howcast Spa", url: "https://www.youtube.com/@Howcast" }
+                        ]
+                    },
+                    {
+                        category: "Educational Sites",
+                        links: [
+                            { name: "International Spa Association", url: "https://experienceispa.com/" },
+                            { name: "Essential Oils Safety", url: "https://www.aromaweb.com/essential-oils/safety.asp" }
+                        ]
+                    }
+                ],
+                tools: [
+                    { name: "Massage oils (coconut, almond)", price: "Rs. 800", source: "Health stores" },
+                    { name: "Essential oils starter set", price: "Rs. 1,500", source: "Aromatherapy shops" },
+                    { name: "Hot stones/heating pad", price: "Rs. 1,000", source: "Spa suppliers" },
+                    { name: "Body scrub ingredients", price: "Rs. 500", source: "Natural product stores" }
+                ],
+                weeklyPlan: [
+                    { week: "Week 1", task: "Study massage techniques and anatomy" },
+                    { week: "Week 2", task: "Learn aromatherapy principles and essential oils" },
+                    { week: "Week 3", task: "Practice body treatments and scrubs" },
+                    { week: "Week 4", task: "Master relaxation techniques and spa protocols" }
+                ],
+                tasks: [
+                    "Learn basic massage strokes",
+                    "Study pressure points and anatomy",
+                    "Practice aromatherapy blending", 
+                    "Learn lymphatic drainage basics",
+                    "Create body scrub recipes",
+                    "Study contraindications for treatments",
+                    "Practice hot stone techniques",
+                    "Design spa treatment menus"
+                ]
+            },
+            {
+                title: "Electro-Therapy & Advanced Equipment",
+                subtitle: "Understand electrical treatments and equipment safety",
+                budget: 2000,
+                objectives: [
+                    "Understand electrical treatment principles",
+                    "Learn equipment safety protocols", 
+                    "Study contraindications thoroughly",
+                    "Master client consultation skills"
+                ],
+                resources: [
+                    {
+                        category: "YouTube Channels",
+                        links: [
+                            { name: "CIDESCO International", url: "https://www.youtube.com/@CIDESCOInternational" },
+                            { name: "Beauty Therapy Training", url: "https://www.youtube.com/results?search_query=beauty+therapy+training" }
+                        ]
+                    },
+                    {
+                        category: "Equipment Manuals",
+                        links: [
+                            { name: "Beauty Equipment Guides", url: "https://www.google.com/search?q=beauty+equipment+manual+pdf" }
+                        ]
+                    }
+                ],
+                tools: [
+                    { name: "Theory materials and notes", price: "Rs. 500", source: "Printing/Stationery" },
+                    { name: "Client consultation forms", price: "Rs. 200", source: "Print shop" },
+                    { name: "Educational videos access", price: "Rs. 1000", source: "Online platforms" }
+                ],
+                weeklyPlan: [
+                    { week: "Week 1", task: "Study galvanic and faradic therapy principles" },
+                    { week: "Week 2", task: "Learn ultrasonic and microcurrent theory" },
+                    { week: "Week 3", task: "Study LED therapy and contraindications" },
+                    { week: "Week 4", task: "Master client consultation and safety protocols" }
+                ],
+                tasks: [
+                    "Study galvanic therapy principles",
+                    "Learn ultrasonic treatment benefits",
+                    "Understand microcurrent therapy",
+                    "Study LED light therapy science",
+                    "Learn equipment safety protocols",
+                    "Master contraindication assessment",
+                    "Practice client consultation skills",
+                    "Create safety checklists"
+                ]
+            },
+            {
+                title: "Advanced Skin Treatments",
+                subtitle: "Treat specific conditions and advanced facial techniques",
+                budget: 6000,
+                objectives: [
+                    "Learn to treat specific skin conditions",
+                    "Master advanced facial techniques",
+                    "Understand when to refer clients",
+                    "Create personalized treatment plans"
+                ],
+                resources: [
+                    {
+                        category: "Medical Resources",
+                        links: [
+                            { name: "American Academy of Dermatology", url: "https://www.aad.org/" },
+                            { name: "DermNet NZ Cases", url: "https://dermnetnz.org/" }
+                        ]
+                    },
+                    {
+                        category: "Professional Channels",
+                        links: [
+                            { name: "Dermatology YouTube", url: "https://www.youtube.com/results?search_query=dermatology+education" }
+                        ]
+                    }
+                ],
+                tools: [
+                    { name: "Advanced treatment serums", price: "Rs. 3,000", source: "Professional suppliers" },
+                    { name: "Microneedling roller", price: "Rs. 800", source: "Beauty equipment stores" },
+                    { name: "Chemical peel samples", price: "Rs. 1,500", source: "Professional distributors" },
+                    { name: "High frequency wand", price: "Rs. 2,000", source: "Beauty equipment suppliers" }
+                ],
+                weeklyPlan: [
+                    { week: "Week 1", task: "Study acne and pigmentation treatments" },
+                    { week: "Week 2", task: "Learn anti-aging and peptide therapies" },
+                    { week: "Week 3", task: "Master chemical peel applications" },
+                    { week: "Week 4", task: "Create comprehensive treatment protocols" }
+                ],
+                tasks: [
+                    "Study ingredient interactions",
+                    "Learn to treat acne conditions",
+                    "Master anti-aging protocols",
+                    "Practice chemical peel applications",
+                    "Study pigmentation treatments",
+                    "Learn microneedling techniques",
+                    "Create treatment plan templates",
+                    "Study referral protocols"
+                ]
+            },
+            {
+                title: "Business & Marketing",
+                subtitle: "Develop business skills and marketing strategies",
+                budget: 3000,
+                objectives: [
+                    "Develop business planning skills",
+                    "Learn digital marketing strategies",
+                    "Understand pricing and client management",
+                    "Create professional systems"
+                ],
+                resources: [
+                    {
+                        category: "Free Courses",
+                        links: [
+                            { name: "Google Digital Marketing", url: "https://skillshop.exceedlms.com/student/catalog/list?category_ids=2844" },
+                            { name: "Facebook Blueprint", url: "https://www.facebook.com/business/learn" }
+                        ]
+                    },
+                    {
+                        category: "Business YouTube",
+                        links: [
+                            { name: "Beauty Business Coach", url: "https://www.youtube.com/results?search_query=beauty+business+coach" },
+                            { name: "Small Business Marketing", url: "https://www.youtube.com/results?search_query=small+business+marketing+tips" }
+                        ]
+                    }
+                ],
+                tools: [
+                    { name: "Professional business cards", price: "Rs. 500", source: "Print shops" },
+                    { name: "Portfolio binder/digital storage", price: "Rs. 1,000", source: "Stationery stores" },
+                    { name: "Marketing materials", price: "Rs. 1,500", source: "Design/Print services" }
+                ],
+                weeklyPlan: [
+                    { week: "Week 1", task: "Create business plan and pricing structure" },
+                    { week: "Week 2", task: "Set up social media and online presence" },
+                    { week: "Week 3", task: "Learn client management and booking systems" },
+                    { week: "Week 4", task: "Develop marketing strategies and materials" }
+                ],
+                tasks: [
+                    "Create detailed business plan",
+                    "Develop service menu and pricing",
+                    "Set up social media accounts",
+                    "Learn client intake procedures",
+                    "Create booking and scheduling system",
+                    "Study local regulations and licensing",
+                    "Develop marketing materials",
+                    "Practice client consultation skills"
+                ]
+            },
+            {
+                title: "Portfolio Development & Photography",
+                subtitle: "Create professional portfolio and learn beauty photography",
+                budget: 5000,
+                objectives: [
+                    "Create professional portfolio",
+                    "Learn beauty photography basics",
+                    "Develop personal brand",
+                    "Master before/after documentation"
+                ],
+                resources: [
+                    {
+                        category: "Photography YouTube",
+                        links: [
+                            { name: "Beauty Photography Tips", url: "https://www.youtube.com/results?search_query=beauty+photography+tutorial" },
+                            { name: "Phone Photography", url: "https://www.youtube.com/results?search_query=phone+photography+tips" }
+                        ]
+                    },
+                    {
+                        category: "Design Tools",
+                        links: [
+                            { name: "Canva", url: "https://www.canva.com/" },
+                            { name: "VSCO", url: "https://vsco.co/" },
+                            { name: "Pinterest", url: "https://www.pinterest.com/" }
+                        ]
+                    }
+                ],
+                tools: [
+                    { name: "Ring light or lighting setup", price: "Rs. 2,000", source: "Electronics stores" },
+                    { name: "Backdrop materials", price: "Rs. 500", source: "Fabric stores" },
+                    { name: "Phone tripod", price: "Rs. 800", source: "Electronics accessories" },
+                    { name: "Props and styling items", price: "Rs. 1,000", source: "Craft/Decoration stores" }
+                ],
+                weeklyPlan: [
+                    { week: "Week 1", task: "Learn photography basics and lighting" },
+                    { week: "Week 2", task: "Practice beauty photography techniques" },
+                    { week: "Week 3", task: "Create and edit portfolio images" },
+                    { week: "Week 4", task: "Build online portfolio and brand presence" }
+                ],
+                tasks: [
+                    "Learn basic photography principles",
+                    "Master lighting for beauty shots",
+                    "Create 50+ portfolio images",
+                    "Learn photo editing basics",
+                    "Design portfolio layout",
+                    "Create social media templates",
+                    "Build online portfolio website",
+                    "Develop brand identity"
+                ]
+            },
+            {
+                title: "Certification & Business Launch",
+                subtitle: "Final review, certification preparation, and business launch",
+                budget: 10000,
+                objectives: [
+                    "Review all learned skills comprehensively",
+                    "Prepare for certification opportunities",
+                    "Launch practice business",
+                    "Establish client base"
+                ],
+                resources: [
+                    {
+                        category: "Certification Options",
+                        links: [
+                            { name: "Online Beauty Certifications", url: "https://www.google.com/search?q=online+beauty+certification+courses" },
+                            { name: "Local Beauty Schools", url: "https://www.google.com/search?q=beauty+schools+kathmandu+nepal" }
+                        ]
+                    },
+                    {
+                        category: "Business Launch",
+                        links: [
+                            { name: "Nepal Business Registration", url: "https://www.doind.gov.np/" },
+                            { name: "Social Media Marketing", url: "https://business.facebook.com/" }
+                        ]
+                    }
+                ],
+                tools: [
+                    { name: "Certification course fees", price: "Rs. 5,000-15,000", source: "Online platforms/Schools" },
+                    { name: "Business registration", price: "Rs. 2,000", source: "Government offices" },
+                    { name: "Professional marketing", price: "Rs. 3,000", source: "Marketing services" }
+                ],
+                weeklyPlan: [
+                    { week: "Week 1-2", task: "Comprehensive skill review and practice" },
+                    { week: "Week 3", task: "Mock client sessions and feedback collection" },
+                    { week: "Week 4", task: "Official business launch with promotional offers" }
+                ],
+                tasks: [
+                    "Complete comprehensive skill assessment",
+                    "Practice all techniques learned",
+                    "Serve 20+ practice clients",
+                    "Collect client testimonials",
+                    "Apply for relevant certifications",
+                    "Register business officially",
+                    "Launch marketing campaigns",
+                    "Establish ongoing client relationships"
+                ]
+            }
+        ];
+
+        function initializePage() {
+            renderMonthsOverview();
+            renderMonthSections();
+            showMonth(0);
+            updateStats();
+        }
+
+        function renderMonthsOverview() {
+            const container = document.getElementById('monthsOverview');
+            container.innerHTML = '';
+            
+            monthsData.forEach((month, index) => {
+                const monthDiv = document.createElement('div');
+                monthDiv.className = 'progress-month';
+                monthDiv.innerHTML = `Month ${index + 1}`;
+                monthDiv.onclick = () => showMonth(index);
+                container.appendChild(monthDiv);
+            });
+        }
+
+        function renderMonthSections() {
+            const container = document.getElementById('monthSections');
+            container.innerHTML = '';
+
+            monthsData.forEach((month, monthIndex) => {
+                const section = document.createElement('div');
+                section.className = 'month-section';
+                section.id = `month-${monthIndex}`;
+                
+                section.innerHTML = `
+                    <div class="month-header">
+                        <h2>Month ${monthIndex + 1}: ${month.title}</h2>
+                        <p>${month.subtitle}</p>
+                    </div>
+
+                    <div class="budget-tracker">
+                        <h3>💰 Month Budget: ${month.budget ? `Rs. ${month.budget.toLocaleString()}` : 'Variable'}</h3>
+                        <p>Plan your purchases throughout the month to spread costs</p>
+                    </div>
+
+                    <div class="objectives">
+                        <h3>📚 Learning Objectives</h3>
+                        <ul>
+                            ${month.objectives.map(obj => `<li>${obj}</li>`).join('')}
+                        </ul>
+                    </div>
+
+                    <div class="resources-section">
+                        <h3>🎥 Free Learning Resources</h3>
+                        <div class="resource-links">
+                            ${month.resources.map(category => `
+                                <div class="resource-card">
+                                    <h4>${category.category}</h4>
+                                    ${category.links.map(link => 
+                                        `<a href="${link.url}" target="_blank" class="resource-link">${link.name}</a>`
+                                    ).join('')}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="tools-section">
+                        <h3>🛠️ Required Tools & Equipment</h3>
+                        <div class="tools-list">
+                            ${month.tools.map(tool => `
+                                <div class="tool-item">
+                                    <h4>${tool.name}</h4>
+                                    <div class="tool-price">${tool.price}</div>
+                                    <small>Available at: ${tool.source}</small>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="weekly-schedule">
+                        <h3>📅 Weekly Learning Schedule</h3>
+                        ${month.weeklyPlan.map(week => `
+                            <div class="week-item">
+                                <strong>${week.week}:</strong> ${week.task}
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <div class="practice-section">
+                        <h3>✅ Monthly Tasks Checklist</h3>
+                        <div class="checklist" id="checklist-${monthIndex}">
+                            ${month.tasks.map((task, taskIndex) => `
+                                <div class="checklist-item" id="task-${monthIndex}-${taskIndex}">
+                                    <input type="checkbox" 
+                                           id="checkbox-${monthIndex}-${taskIndex}" 
+                                           onchange="toggleTask(${monthIndex}, ${taskIndex}, this.checked)">
+                                    <label for="checkbox-${monthIndex}-${taskIndex}">${task}</label>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+                
+                container.appendChild(section);
+            });
+        }
+
+        function showMonth(monthIndex) {
+            // Hide all months
+            document.querySelectorAll('.month-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected month
+            document.getElementById(`month-${monthIndex}`).classList.add('active');
+            
+            // Update navigation
+            currentMonth = monthIndex;
+            updateNavigation();
+            updateMonthOverview();
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function updateMonthOverview() {
+            document.querySelectorAll('.progress-month').forEach((month, index) => {
+                month.classList.remove('active', 'completed');
+                
+                if (index === currentMonth) {
+                    month.classList.add('active');
+                } else if (index < currentMonth) {
+                    month.classList.add('completed');
+                }
+            });
+        }
+
+        function changeMonth(direction) {
+            const newMonth = currentMonth + direction;
+            if (newMonth >= 0 && newMonth < monthsData.length) {
+                showMonth(newMonth);
+            }
+        }
+
+        function updateNavigation() {
+            document.getElementById('prevBtn').disabled = currentMonth === 0;
+            document.getElementById('nextBtn').disabled = currentMonth === monthsData.length - 1;
+        }
+
+        function toggleTask(monthIndex, taskIndex, isChecked) {
+            const taskElement = document.getElementById(`task-${monthIndex}-${taskIndex}`);
+            
+            if (isChecked) {
+                taskElement.classList.add('completed');
+                completedTasks++;
+            } else {
+                taskElement.classList.remove('completed');
+                completedTasks--;
+            }
+            
+            updateStats();
+            saveProgress();
+        }
+
+        function updateStats() {
+            // Update completed months (if all tasks in a month are done)
+            let completedMonths = 0;
+            monthsData.forEach((month, monthIndex) => {
+                const monthTasks = month.tasks.length;
+                const completedInMonth = document.querySelectorAll(`#checklist-${monthIndex} .checklist-item.completed`).length;
+                if (completedInMonth === monthTasks) {
+                    completedMonths++;
+                }
+            });
+
+            // Update budget spent
+            let budgetSpent = 0;
+            for (let i = 0; i <= currentMonth; i++) {
+                budgetSpent += monthsData[i].budget || 0;
+            }
+
+            // Update UI
+            document.getElementById('completedMonths').textContent = completedMonths;
+            document.getElementById('totalTasks').textContent = completedTasks;
+            document.getElementById('budgetSpent').textContent = `Rs. ${budgetSpent.toLocaleString()}`;
+            
+            // Update progress bar
+            const totalTasks = monthsData.reduce((sum, month) => sum + month.tasks.length, 0);
+            const progressPercent = (completedTasks / totalTasks) * 100;
+            document.getElementById('overallProgress').style.width = `${progressPercent}%`;
+        }
+
+        function saveProgress() {
+            // Save progress to variables (localStorage not available in artifacts)
+            // In a real application, this would save to localStorage or a database
+        }
+
+        function loadProgress() {
+            // Load saved progress
+            // In a real application, this would load from localStorage or a database
+        }
+
+        // Initialize the page when loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            initializePage();
+        });
+
+        // Initialize immediately for artifacts
+        initializePage();
+    </script>
+</body>
+</html>
+                
